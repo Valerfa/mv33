@@ -2,15 +2,19 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Logo from "@/public/icons/logo.svg";
 import OrderPopup from "./OrderPopup";
 import CallButton from "./CallButton";
+import CitySelector, { type City } from "./CitySelector";
 
 interface HeaderProps {
   onOpenOrder?: () => void;
+  city?: City;
+  onCityChange?: (city: City) => void;
 }
 
-export default function Header({ onOpenOrder }: HeaderProps) {
+export default function Header({ onOpenOrder, city, onCityChange }: HeaderProps) {
   const [orderOpen, setOrderOpen] = useState(false);
 
   return (
@@ -20,7 +24,7 @@ export default function Header({ onOpenOrder }: HeaderProps) {
 
           {/* 📱 MOBILE — логотип слева */}
           <div className="md:hidden">
-            <a href="/" className="flex items-center">
+            <Link href="/" className="flex items-center">
               <Image
                 src={Logo}
                 alt="Логотип"
@@ -28,7 +32,7 @@ export default function Header({ onOpenOrder }: HeaderProps) {
                 height={56}
                 priority
               />
-            </a>
+            </Link>
           </div>
 
           {/* 💻 DESKTOP — текст слева */}
@@ -38,7 +42,7 @@ export default function Header({ onOpenOrder }: HeaderProps) {
 
           {/* 💻 DESKTOP — логотип по центру */}
           <div className="hidden md:block absolute left-1/2 -translate-x-1/2">
-            <a href="/" className="flex items-center">
+            <Link href="/" className="flex items-center">
               <Image
                 src={Logo}
                 alt="Логотип"
@@ -46,7 +50,7 @@ export default function Header({ onOpenOrder }: HeaderProps) {
                 height={56}
                 priority
               />
-            </a>
+            </Link>
           </div>
 
           {/* СКРЫТАЯ кнопка */}
@@ -72,7 +76,12 @@ export default function Header({ onOpenOrder }: HeaderProps) {
             </button>
           </div>
 
-          <div className="hidden md:block ml-auto">
+          {city && onCityChange && (
+            <div className="ml-auto md:ml-6">
+              <CitySelector id="header-city" city={city} onChange={onCityChange} />
+            </div>
+          )}
+          <div className="hidden md:block ml-4">
             <CallButton/>
           </div>
 

@@ -1,7 +1,6 @@
 // components/ImpactPanels.tsx
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import OrderPopup from "./OrderPopup";
 import CallButton from "./CallButton";
@@ -30,7 +29,7 @@ export default function Price({ onOpenOrder }: PriceProps) {
 
     {/* Заголовок */}
     <h2 className="text-black heading">
-      Прозрачная система<br /> расчета стоимости
+      Трезвый водитель во Владимире: тарифы
     </h2>
 </div>
 </div>

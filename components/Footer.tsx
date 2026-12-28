@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-
 import Link from "next/link";
+import CitySelector, { type City } from "./CitySelector";
+import { cities } from "@/lib/cities";
 
-export default function Footer() {
+export default function Footer({ city, onCityChange }: { city?: City; onCityChange?: (city: City) => void }) {
   return (
     <footer className="bg-black w-full pt-12 pb-4 md:pb-8 lg:pb-12">
       <div className="flex flex-col md:flex-row gap-4 px-4 md:px-8 lg:px-12">
@@ -13,6 +13,18 @@ export default function Footer() {
         <h3 className="heading mb-10 text-light">
           Связаться с нами:
         </h3>
+        {city && onCityChange && (
+          <div className="mb-6">
+            <CitySelector id="footer-city" city={city} onChange={onCityChange} />
+            <nav aria-label="Города" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-light/80">
+              {cities.map((item) => (
+                <Link key={item.name} href={item.path} aria-current={item.name === city ? "page" : undefined} className="underline underline-offset-4 hover:text-light">
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        )}
 
         {/* Контактная информация */}
         <div className="flex flex-col items-start space-y-1">
