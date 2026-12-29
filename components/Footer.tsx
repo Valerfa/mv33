@@ -11,11 +11,11 @@ export default function Footer({ city, regionalPage }: { city?: City; regionalPa
       <div className="flex flex-col items-start text-left w-full md:w-1/2 lg:w-3/4">
         {/* Заголовок */}
         <h3 className="heading mb-10 text-light">
-          Связаться с нами:
+          Связаться с нами
         </h3>
         {(
           <div className="mb-6">
-            <p className="text-sm font-medium text-white/70">Города, в которых мы работаем</p>
+            <p className="text-md font-medium text-white/70">Города, в которых мы работаем:</p>
             <nav aria-label="Города" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-light/80">
               {cities.map((item) => (
                 <Link key={item.name} href={item.path} aria-current={regionalPage && item.name === city ? "page" : undefined} className={`inline-flex items-center gap-1 underline underline-offset-4 hover:text-accent ${item.name === city ? "text-accent" : ""}`}>
