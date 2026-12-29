@@ -1,10 +1,12 @@
 "use client";
 
+import HeadsetIcon from "./HeadsetIcon";
+
 type CallButtonProps = {
   className?: string;
   children?: string;
   phone?: string;
-  variant?: "black" | "green";
+  variant?: "black" | "green" | "header";
 };
 
 export default function CallButton({
@@ -16,11 +18,13 @@ export default function CallButton({
   const href = `tel:${phone}`;
   const tooltipText = "Номер телефона: +7 (920) 366-90-96";
   const variantClassName =
-    variant === "green"
+    variant === "header"
+      ? "bg-[#FFFFFF] text-[#000000] hover:bg-accent hover:text-[#000000]"
+      : variant === "green"
       ? "bg-accent text-black hover:bg-black hover:text-white"
       : "bg-black text-white hover:bg-accent hover:text-black";
   const baseClassName =
-    "group inline-flex w-full md:w-auto items-center justify-center inline-center overflow-hidden rounded-xl transition-all duration-300 ease-out h-16 md:h-12 px-4 md:px-6";
+    "site-button group w-full gap-2 md:w-auto overflow-hidden";
   const buttonClassName = `${baseClassName} ${variantClassName} ${className}`.trim();
 
   return (
@@ -30,6 +34,7 @@ export default function CallButton({
         className={buttonClassName}
         aria-label={`Позвонить ${phone}`}
       >
+        <HeadsetIcon />
         {children}
       </a>
       <span

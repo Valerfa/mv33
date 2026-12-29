@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .site-button {
+    @apply inline-flex h-14 items-center justify-center rounded-xl px-6 text-base font-medium leading-none transition-colors;
+  }
+}
+
 :root {
   --font-oswald: "Oswald", sans-serif;
   --font-roboto: "Roboto", sans-serif;
@@ -16,6 +22,7 @@
 /* Плавный скролл по якорям */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 104px;
 }
 
 /* === БАЗА === */
@@ -43,6 +50,12 @@ section {
   font-weight: 500;
   line-height: 0.85;
   letter-spacing: -0.06em;
+}
+
+@media (max-width: 639px) {
+  .title-hero {
+    font-size: min(3.5rem, 15vw);
+  }
 }
 
 .hero-subscription {

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Logo from "@/public/icons/logo.svg";
+import Logo from "@/public/icons/logo.png";
 import OrderPopup from "./OrderPopup";
 import CallButton from "./CallButton";
 import CitySelector, { type City } from "./CitySelector";
@@ -12,61 +12,43 @@ interface HeaderProps {
   onOpenOrder?: () => void;
   city?: City;
   onCityChange?: (city: City) => void;
+  homePath?: string;
 }
 
-export default function Header({ onOpenOrder, city, onCityChange }: HeaderProps) {
+export default function Header({ onOpenOrder, city, onCityChange, homePath = "/" }: HeaderProps) {
   const [orderOpen, setOrderOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   return (
     <>
-      <header className="absolute top-0 left-0 w-full z-50">
-        <nav className="relative flex items-center h-20 px-4 md:px-8 pt-4">
-
-          {/* 📱 MOBILE — логотип слева */}
-          <div className="md:hidden">
-            <Link href="/" className="flex items-center">
+      <header className="fixed top-2 left-0 z-50 w-full px-2 md:px-4 lg:px-8">
+        <nav className={`flex h-20 items-center gap-2 rounded-2xl px-2 md:h-auto md:py-2 transition-colors duration-300 ${scrolled ? "bg-[#1b1d20]" : "bg-[#242629]"}`}>
+          <Link href={homePath} className="flex min-w-0 items-center gap-2">
               <Image
                 src={Logo}
-                alt="Логотип"
+                alt=""
                 width={56}
                 height={56}
                 priority
+                className="shrink-0"
               />
-            </Link>
-          </div>
-
-          {/* 💻 DESKTOP — текст слева */}
-          <div className="hidden md:block text-white text-sm font-medium uppercase whitespace-nowrap">
-            Мой водитель 33
-          </div>
-
-          {/* 💻 DESKTOP — логотип по центру */}
-          <div className="hidden md:block absolute left-1/2 -translate-x-1/2">
-            <Link href="/" className="flex items-center">
-              <Image
-                src={Logo}
-                alt="Логотип"
-                width={56}
-                height={56}
-                priority
-              />
-            </Link>
-          </div>
+              <span className="text-sm font-medium uppercase leading-tight text-white">Мой водитель 33</span>
+          </Link>
 
           {/* СКРЫТАЯ кнопка */}
           <div className="hidden ml-auto">
             <button
               onClick={() => onOpenOrder?.()}
               className="
-                flex
-                items-center justify-center
-                h-12
-                px-5
-                rounded-xl
+                site-button
                 bg-accent
                 text-black
-                text-sm
-                font-medium
                 hover:bg-black
                 hover:text-white
                 transition
@@ -77,12 +59,12 @@ export default function Header({ onOpenOrder, city, onCityChange }: HeaderProps)
           </div>
 
           {city && onCityChange && (
-            <div className="ml-auto md:ml-6">
+            <div className="ml-auto">
               <CitySelector id="header-city" city={city} onChange={onCityChange} />
             </div>
           )}
-          <div className="hidden md:block ml-4">
-            <CallButton/>
+          <div className={`hidden md:block ${city && onCityChange ? "" : "ml-auto"}`}>
+            <CallButton variant="header" />
           </div>
 
         </nav>

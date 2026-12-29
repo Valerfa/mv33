@@ -20,10 +20,7 @@ export default function BackButton() {
     <button
       onClick={handleBack}
       className="
-        flex items-center justify-center
-        px-12
-        h-16
-        rounded-xl
+        site-button
         bg-black text-white
         hover:opacity-90
         transition

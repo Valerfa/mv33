@@ -75,18 +75,14 @@ export default function ReviewsSection() {
   rel="noopener noreferrer"
   className="
     group
-    inline-flex items-center
+    site-button
     overflow-hidden
-    rounded-xl
     bg-black text-white hover:bg-black hover:text-white
     transition-all duration-300 ease-out
-    h-16 md:h-12
-    px-4 md:px-6
-    hover:pr-4
   "
 >
   {/* текст */}
-  <span className="body-medium">
+  <span>
     Смотреть все отзывы
   </span>
 

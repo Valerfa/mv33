@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function NotFound() {
   const router = useRouter();
@@ -13,13 +14,19 @@ export default function NotFound() {
         Упс! Страница не найдена
       </p>
 
+      <Image
+        src="/images/travolta-404.gif"
+        alt="Растерянный Джон Траволта оглядывается по сторонам"
+        width={400}
+        height={300}
+        unoptimized
+        className="mb-6 h-auto w-full max-w-sm rounded-xl"
+      />
+
       <button
         onClick={() => router.back()}
         className="
-          w-full max-w-md
-          h-[54px]
-          text-sm lg:text-lg font-medium
-          rounded-xl
+          site-button w-full max-w-md
           bg-accent text-light
           hover:bg-black
           transition

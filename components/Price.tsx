@@ -54,14 +54,11 @@ export default function Price({ onOpenOrder }: PriceProps) {
           </p>
           {/* СКРЫТАЯ кнопка */}
           <button
-            className="hidden group
-    inline-center
+            className="site-button hidden group
     overflow-hidden
-    rounded-xl
     bg-black text-white hover:bg-accent hover:text-black
     transition-all duration-300 ease-out
-    h-16 md:h-12
-    px-4 md:px-6"
+    "
             onClick={() => onOpenOrder?.()}
           >
             Заказать
@@ -84,14 +81,11 @@ export default function Price({ onOpenOrder }: PriceProps) {
         </div>
         {/* СКРЫТАЯ кнопка */}
           <button
-            className="hidden group
-    inline-center
+            className="site-button hidden group
     overflow-hidden
-    rounded-xl
     bg-black text-white hover:bg-accent hover:text-black
     transition-all duration-300 ease-out
-    h-16 md:h-12
-    px-4 md:px-6"
+    "
             onClick={() => onOpenOrder?.()}
           >
             Заказать
@@ -114,14 +108,11 @@ export default function Price({ onOpenOrder }: PriceProps) {
 
        {/* СКРЫТАЯ кнопка */}
           <button
-            className="hidden group
-    inline-center
+            className="site-button hidden group
     overflow-hidden
-    rounded-xl
     bg-black text-white hover:bg-accent hover:text-black
     transition-all duration-300 ease-out
-    h-16 md:h-12
-    px-4 md:px-6"
+    "
             onClick={() => onOpenOrder?.()}
           >
             Заказать

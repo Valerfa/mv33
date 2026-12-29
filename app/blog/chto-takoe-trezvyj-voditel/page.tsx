@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Footer from "@/components/Footer";
+import FounderQuote from "@/components/FounderQuote";
 
 const title = "Что такое услуга «Трезвый водитель» и как она работает";
 const description = "Кто такой трезвый водитель, как проходит поездка на вашем автомобиле, нужно ли вписывать водителя в ОСАГО и сколько стоит услуга во Владимире.";
@@ -35,16 +35,6 @@ function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
   );
 }
 
-function ExpertQuote({ children }: { children: React.ReactNode }) {
-  return (
-    <figure className="my-8 rounded-2xl bg-[#e6eee9] p-6 md:p-8">
-      <p className="mb-3 text-sm font-semibold text-black/60">Комментарий эксперта</p>
-      <blockquote className="text-xl leading-relaxed">{children}</blockquote>
-      <figcaption className="mt-4 text-sm">Константин Алексеев<br />Сервис «Мой водитель 33»</figcaption>
-    </figure>
-  );
-}
-
 export default function ArticlePage() {
   const articleSchema = {
     "@context": "https://schema.org",
@@ -67,9 +57,6 @@ export default function ArticlePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
-      <header className="bg-[#151719] px-4 py-6 text-white md:px-8 lg:px-12">
-        <Link href="/" className="font-medium uppercase">Мой водитель 33</Link>
-      </header>
       <main className="mx-auto max-w-4xl px-4 pb-16 pt-8 md:px-8 md:pt-12">
         <nav aria-label="Хлебные крошки" className="mb-8 text-sm text-black/60">
           <Link href="/" className="underline underline-offset-4">Главная</Link><span aria-hidden="true"> / </span><span aria-current="page">{title}</span>
@@ -92,7 +79,7 @@ export default function ArticlePage() {
           <p>Например, после откровенно тяжёлого рабочего дня, когда усталость настолько накрывает, что даже опытный автомобилист понимает: концентрация совсем не та.</p>
           <p>Или вот другой сценарий: человек приехал в медицинский центр, прошёл процедуру, а врач порекомендовал отдохнуть и временно не садиться за руль.</p>
           <p>А ещё бывают свадьбы, корпоративы или внезапные встречи со студенческими друзьями спустя много лет. И в какой-то момент становится понятно: сегодня вы скорее пассажир.</p>
-          <ExpertQuote>«Бывает, звонят ребята: „Костя, я сегодня на машине, но сам точно не поеду“. Отличное решение! Нам остаётся только договориться о времени и спокойно отвезти человека домой вместе с его автомобилем».</ExpertQuote>
+          <FounderQuote variant="portrait">«Бывает, звонят ребята: „Костя, я сегодня на машине, но сам точно не поеду“. Отличное решение! Нам остаётся только договориться о времени и спокойно отвезти человека домой вместе с его автомобилем».</FounderQuote>
 
           <h2 id="otlichie-ot-taksi">Чем трезвый водитель отличается от такси?</h2>
           <p>Весь фокус тут — именно в автомобиле.</p>
@@ -136,7 +123,7 @@ export default function ArticlePage() {
             ["Договор", "Условия оказания услуги и ответственность сторон"], ["Стоимость", "Итоговая сумма и возможные дополнительные расходы"],
           ]} />
           <p>Есть сомнения? Смело задавайте вопросы. Попросите показать водительское удостоверение, обсудите условия страхования и расскажите обо всех особенностях своего автомобиля.</p>
-          <ExpertQuote>«Я отлично понимаю эти опасения! Если есть вопросы про опыт водителя или страховку — спрашивайте. Хотите посмотреть права? Конечно, покажем. Лучше потратить пару минут на разговор и спокойно поехать».</ExpertQuote>
+          <FounderQuote variant="advice">«Я отлично понимаю эти опасения! Если есть вопросы про опыт водителя или страховку — спрашивайте. Хотите посмотреть права? Конечно, покажем. Лучше потратить пару минут на разговор и спокойно поехать».</FounderQuote>
           {/* Фотография Кости рядом с автомобилем. */}
           <p>По данным сервиса «Мой водитель 33», за пять лет работы команда выполнила более 2 000 заказов. Сегодня с компанией сотрудничают свыше 40 водителей.</p>
 
@@ -194,11 +181,10 @@ export default function ArticlePage() {
           <aside className="mt-10 rounded-2xl bg-[#151719] p-6 text-white md:p-8">
             <p className="text-2xl font-semibold">Нужен трезвый водитель во Владимире?</p>
             <p className="mt-4">Позвоните нам, расскажите, откуда и куда нужно добраться, согласуйте стоимость и время встречи.</p>
-            <a href="tel:+79203669096" className="mt-5 inline-block rounded-xl bg-accent px-6 py-4 font-semibold text-black">+7 (920) 366-90-96 — позвонить</a>
+            <a href="tel:+79203669096" className="site-button mt-5 bg-accent text-black">+7 (920) 366-90-96 — позвонить</a>
           </aside>
         </article>
       </main>
-      <Footer />
     </>
   );
 }

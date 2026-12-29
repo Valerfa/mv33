@@ -1,6 +1,5 @@
 import { Unbounded, Roboto, Open_Sans, Oswald, Manrope } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import SiteShell from "@/components/SiteShell";
 import "./globals.css";
 
 const metrikaCounter = `
@@ -55,7 +54,7 @@ export default function RootLayout({
             <img src="https://mc.yandex.ru/watch/114932391" style={{ position: "absolute", left: -9999 }} alt="" />
           </div>
         </noscript>
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

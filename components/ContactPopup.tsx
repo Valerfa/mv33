@@ -263,7 +263,7 @@ function handlePhoneKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
         onClick={handleSubmit}
         disabled={!canSubmit}
         className={[
-          "mt-6 w-full h-16 rounded-xl font-medium text-lg transition",
+          "site-button mt-6 w-full",
           canSubmit
             ? "bg-black text-light hover:opacity-90"
             : "bg-black/20 text-black/40 cursor-not-allowed",

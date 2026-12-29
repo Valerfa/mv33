@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import HeadsetIcon from "./HeadsetIcon";
 import { cities, type City } from "./CitySelector";
 
 export default function Hero({ city }: { city: City }) {
@@ -18,10 +19,11 @@ export default function Hero({ city }: { city: City }) {
         <p className="hero-subscription mt-5 max-w-2xl text-white font-light leading-relaxed">
           Помогаем быть вовремя в нужном месте. Выберите услугу и свяжитесь с нами, чтобы обсудить детали.
         </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <a href="#services" className="rounded-xl bg-accent px-6 py-4 font-medium text-black">Выбрать услугу</a>
-          <a href="tel:+79203669096" className="rounded-xl border border-white px-6 py-4 font-medium text-white">Позвонить</a>
-        </div>
+        <a href="#services" className="site-button mt-7 bg-accent text-black hover:bg-black hover:text-white md:self-start">Выбрать услугу</a>
+        <a href="tel:+79203669096" className="site-button mt-3 gap-2 border border-white text-white hover:bg-white hover:text-black md:hidden">
+          <HeadsetIcon />
+          Позвонить
+        </a>
       </div>
     </section>
   );
