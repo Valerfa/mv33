@@ -11,9 +11,13 @@ import Advantage from "@/components/Advantage";
 import Price from "@/components/Price";
 import OrderPopup from "@/components/OrderPopup";
 import ContactPopup from "@/components/ContactPopup";
-import Services from "@/components/Services";
+import Services, { type ServiceName } from "@/components/Services";
 
-export default function CityHome({ city }: { city: City }) {
+export default function CityHome({ city, availableServices, regionIntro }: {
+  city: City;
+  availableServices: readonly ServiceName[];
+  regionIntro: string;
+}) {
   const [contactOpen, setContactOpen] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
   return (
@@ -22,13 +26,16 @@ export default function CityHome({ city }: { city: City }) {
         <PopupController openOrder={() => setOrderOpen(true)} openContact={() => setContactOpen(true)} />
       </Suspense>
       <Hero city={city} />
-      <Services city={city} />
+      <section aria-label={`Об услугах в городе ${city}`} className="px-4 pt-10 md:px-8 lg:px-12">
+        <p className="max-w-3xl text-lg leading-relaxed">{regionIntro}</p>
+      </section>
+      <Services city={city} availableServices={availableServices} />
       <Media />
       {city === "Владимир" && <Price onOpenOrder={() => setOrderOpen(true)} />}
       <Advantage />
       <Reviews />
       <div className="px-4 pb-12 md:px-8 lg:px-12">
-        <Link href="/blog/chto-takoe-trezvyj-voditel" className="inline-block underline underline-offset-4">
+        <Link href="https://mv33.ru/blog/chto-takoe-trezvyj-voditel" className="inline-block underline underline-offset-4">
           Что такое услуга «Трезвый водитель» и как она работает →
         </Link>
       </div>

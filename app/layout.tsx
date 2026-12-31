@@ -1,5 +1,7 @@
-import { Unbounded, Roboto, Open_Sans, Oswald, Manrope } from "next/font/google";
+import { Roboto, Open_Sans, Oswald, Manrope } from "next/font/google";
 import SiteShell from "@/components/SiteShell";
+import { headers } from "next/headers";
+import { cityByHost } from "@/lib/cities";
 import "./globals.css";
 
 const metrikaCounter = `
@@ -37,11 +39,12 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const city = cityByHost((await headers()).get("host"));
   return (
     <html lang="ru">
       <head>
@@ -54,7 +57,7 @@ export default function RootLayout({
             <img src="https://mc.yandex.ru/watch/114932391" style={{ position: "absolute", left: -9999 }} alt="" />
           </div>
         </noscript>
-        <SiteShell>{children}</SiteShell>
+        <SiteShell city={city.name}>{children}</SiteShell>
       </body>
     </html>
   );
