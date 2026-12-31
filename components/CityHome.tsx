@@ -8,6 +8,7 @@ import Hero from "@/components/Hero";
 import Media from "@/components/Media";
 import Reviews from "@/components/Reviews";
 import Advantage from "@/components/Advantage";
+import AboutTeam from "@/components/AboutTeam";
 import Price from "@/components/Price";
 import OrderPopup from "@/components/OrderPopup";
 import ContactPopup from "@/components/ContactPopup";
@@ -33,6 +34,7 @@ export default function CityHome({ city, availableServices, regionIntro }: {
       <Media />
       {city === "Владимир" && <Price onOpenOrder={() => setOrderOpen(true)} />}
       <Advantage />
+      <AboutTeam />
       <Reviews />
       <div className="px-4 pb-12 md:px-8 lg:px-12">
         <Link href="https://mv33.ru/blog/chto-takoe-trezvyj-voditel" className="inline-block underline underline-offset-4">
